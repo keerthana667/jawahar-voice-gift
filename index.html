@@ -4,137 +4,387 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>💗</title>
+<title>Surprise 💗</title>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+* { margin:0; padding:0; box-sizing:border-box; }
 
 body {
-  min-height: 100vh;
-  background: linear-gradient(135deg, #ffe0eb, #fff5f8, #f8c5d8);
-  font-family: Arial, sans-serif;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 30px 15px;
-  overflow-x: hidden;
+  min-height:100vh;
+  font-family: 'Trebuchet MS', sans-serif;
+  color:#8c3158;
+  background:linear-gradient(135deg,#ffe0ec,#fff7fa,#f8c5d9);
+  overflow-x:hidden;
+  text-align:center;
 }
 
-.container {
-  width: 100%;
-  max-width: 750px;
-  background: rgba(255,255,255,0.75);
-  padding: 22px;
-  border-radius: 28px;
-  box-shadow: 0 12px 35px rgba(190, 70, 120, 0.18);
-  border: 1px solid white;
+#opening {
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:25px;
+  position:relative;
+  overflow:hidden;
 }
 
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
+h1 {
+  font-family:Georgia,serif;
+  font-size:clamp(34px,8vw,58px);
+  color:#bd4778;
+  margin-bottom:18px;
+  text-shadow:0 3px 12px #ffffff;
 }
 
-.gallery img {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  border-radius: 19px;
-  border: 4px solid white;
-  box-shadow: 0 5px 15px rgba(150, 50, 90, 0.15);
-  transition: transform 0.3s ease;
+.intro {
+  font-size:17px;
+  margin-bottom:30px;
+  color:#a34b70;
 }
 
-.gallery img:hover {
-  transform: scale(1.03);
+.main-heart {
+  font-size:95px;
+  cursor:pointer;
+  animation:heartbeat 1.3s infinite;
+  filter:drop-shadow(0 8px 12px #df7da6);
 }
 
-.audio-area {
-  margin-top: 25px;
-  text-align: center;
+@keyframes heartbeat {
+  0%,100% { transform:scale(1); }
+  50% { transform:scale(1.16); }
 }
 
-.audio-area audio {
-  width: 100%;
-  max-width: 400px;
+.start-btn {
+  border:0;
+  background:linear-gradient(135deg,#e85d96,#b93670);
+  color:white;
+  padding:15px 30px;
+  border-radius:40px;
+  font-size:17px;
+  margin-top:22px;
+  cursor:pointer;
+  box-shadow:0 8px 20px #d77da5;
 }
 
-.confetti {
-  position: fixed;
-  top: -15px;
-  width: 9px;
-  height: 13px;
-  border-radius: 3px;
-  animation: fall 3.5s linear forwards;
-  z-index: 10;
-  pointer-events: none;
+#surprises {
+  display:none;
+  min-height:100vh;
+  padding:55px 16px;
+  position:relative;
 }
 
-@keyframes fall {
-  to {
-    transform: translateY(110vh) rotate(720deg);
-    opacity: 0;
-  }
+.subtitle {
+  font-size:16px;
+  margin:10px 0 30px;
+  color:#a34b70;
 }
 
-@media(max-width: 420px) {
-  .container { padding: 13px; }
-  .gallery { gap: 9px; }
-  .gallery img { border-radius: 14px; }
+.flowers {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:22px;
+  max-width:600px;
+  margin:auto;
+}
+
+.flower-card {
+  background:rgba(255,255,255,.75);
+  padding:18px 10px;
+  border-radius:24px;
+  box-shadow:0 8px 22px #d58ba9;
+  border:1px solid white;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.flower-card:hover {
+  transform:translateY(-7px);
+}
+
+.flower {
+  font-size:76px;
+  display:block;
+  animation:sway 3s ease-in-out infinite;
+  filter:drop-shadow(0 5px 5px #e6a2bd);
+}
+
+@keyframes sway {
+  0%,100% { transform:rotate(-7deg); }
+  50% { transform:rotate(7deg); }
+}
+
+.lock {
+  font-size:19px;
+  margin-top:8px;
+}
+
+.flower-card p {
+  font-size:14px;
+  margin-top:8px;
+  color:#a34b70;
+}
+
+#voiceSection {
+  display:none;
+  max-width:470px;
+  margin:45px auto 20px;
+  padding:25px 18px;
+  background:#fff;
+  border-radius:28px;
+  box-shadow:0 8px 25px #d58ba9;
+}
+
+.voice-heart {
+  font-size:65px;
+  animation:heartbeat 1.3s infinite;
+}
+
+#voiceSection h2 {
+  font-family:Georgia,serif;
+  color:#bd4778;
+  margin:12px 0 18px;
+}
+
+audio { width:100%; }
+
+#photoModal {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:50;
+  background:rgba(76,20,48,.83);
+  justify-content:center;
+  align-items:center;
+  padding:18px;
+}
+
+.modal-content {
+  width:100%;
+  max-width:500px;
+  background:#fff0f6;
+  padding:15px;
+  border-radius:25px;
+  animation:pop .5s ease;
+}
+
+@keyframes pop {
+  from { transform:scale(.5); opacity:0; }
+  to { transform:scale(1); opacity:1; }
+}
+
+.modal-content img {
+  width:100%;
+  max-height:65vh;
+  object-fit:contain;
+  border-radius:17px;
+}
+
+.close-btn {
+  border:0;
+  background:#c8497c;
+  color:white;
+  padding:11px 25px;
+  border-radius:30px;
+  margin-top:15px;
+  cursor:pointer;
+  font-size:15px;
+}
+
+#effects {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+  z-index:20;
+}
+
+.balloon {
+  position:absolute;
+  bottom:-130px;
+  font-size:40px;
+  animation:floatUp linear forwards;
+}
+
+@keyframes floatUp {
+  to { transform:translateY(-120vh) rotate(20deg); opacity:0; }
+}
+
+.petal {
+  position:fixed;
+  top:-30px;
+  font-size:22px;
+  pointer-events:none;
+  z-index:30;
+  animation:petalFall 5s linear forwards;
+}
+
+@keyframes petalFall {
+  to { transform:translateY(110vh) rotate(600deg); opacity:0; }
+}
+
+.sparkle {
+  position:fixed;
+  pointer-events:none;
+  z-index:40;
+  font-size:23px;
+  animation:spark 850ms ease-out forwards;
+}
+
+@keyframes spark {
+  to { transform:translateY(-45px) scale(1.7); opacity:0; }
+}
+
+@media(max-width:380px) {
+  .flower { font-size:62px; }
+  .flowers { gap:12px; }
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<div id="effects"></div>
 
-  <div class="gallery">
-    <img src="WhatsApp Image 2026-12-19 at 2.21.53 PM (1).jpeg" alt="">
-    <img src="WhatsApp Image 2026-12-19 at 2.21.53 PM.jpeg" alt="">
-    <img src="WhatsApp Image 2026-12-19 at 2.27.07 PM.jpeg" alt="">
-    <img src="WhatsApp Image 2026-12-19 at 2.27.17 PM.jpeg" alt="">
+<section id="opening">
+  <div class="main-heart" onclick="startSurprise()">💗</div>
+  <h1>Surprise for You</h1>
+  <p class="intro">A little world of surprises awaits...</p>
+  <button class="start-btn" onclick="startSurprise()">
+    Open Your Surprise ✨
+  </button>
+</section>
+
+<section id="surprises">
+
+  <h1>Your Little Surprises 🌸</h1>
+  <p class="subtitle">Tap each flower to reveal a surprise 💗</p>
+
+  <div class="flowers">
+
+    <div class="flower-card" onclick="openPhoto(0)">
+      <span class="flower">🌸</span>
+      <div class="lock" id="lock0">🔒</div>
+      <p>Surprise 1</p>
+    </div>
+
+    <div class="flower-card" onclick="openPhoto(1)">
+      <span class="flower">🌷</span>
+      <div class="lock" id="lock1">🔒</div>
+      <p>Surprise 2</p>
+    </div>
+
+    <div class="flower-card" onclick="openPhoto(2)">
+      <span class="flower">🌺</span>
+      <div class="lock" id="lock2">🔒</div>
+      <p>Surprise 3</p>
+    </div>
+
+    <div class="flower-card" onclick="openPhoto(3)">
+      <span class="flower">🌼</span>
+      <div class="lock" id="lock3">🔒</div>
+      <p>Surprise 4</p>
+    </div>
+
   </div>
 
-  <div class="audio-area">
+  <div id="voiceSection">
+    <div class="voice-heart">💝</div>
+    <h2>A Little Voice Surprise</h2>
     <audio controls preload="metadata">
       <source src="For_Jawahar.mp4" type="audio/mp4">
+      Your browser does not support audio.
     </audio>
   </div>
 
+</section>
+
+<div id="photoModal" onclick="closePhoto(event)">
+  <div class="modal-content">
+    <img id="revealedPhoto" src="" alt="Photo surprise">
+    <button class="close-btn" onclick="closePhoto()">Close 💗</button>
+  </div>
 </div>
 
 <script>
-const colors = [
-  "#ff4f91",
-  "#ff9abb",
-  "#e8a0bf",
-  "#d94f85",
-  "#ffd1df",
-  "#ffffff"
+
+const photos = [
+  "WhatsApp Image 2026-12-19 at 2.21.53 PM (1).jpeg",
+  "WhatsApp Image 2026-12-19 at 2.21.53 PM.jpeg",
+  "WhatsApp Image 2026-12-19 at 2.27.07 PM.jpeg",
+  "WhatsApp Image 2026-12-19 at 2.27.17 PM.jpeg"
 ];
 
-function makeConfetti() {
-  for (let i = 0; i < 75; i++) {
-    const piece = document.createElement("div");
-    piece.className = "confetti";
-    piece.style.left = Math.random() * 100 + "vw";
-    piece.style.backgroundColor =
-      colors[Math.floor(Math.random() * colors.length)];
-    piece.style.animationDelay = Math.random() * 1.5 + "s";
-    piece.style.animationDuration = (2.5 + Math.random() * 2) + "s";
-    document.body.appendChild(piece);
+let opened = [false,false,false,false];
 
-    setTimeout(() => piece.remove(), 5000);
+function startSurprise() {
+  document.getElementById("opening").style.display="none";
+  document.getElementById("surprises").style.display="block";
+  balloons();
+  petals();
+}
+
+function openPhoto(index) {
+  const modal=document.getElementById("photoModal");
+  document.getElementById("revealedPhoto").src=photos[index];
+  modal.style.display="flex";
+
+  opened[index]=true;
+  document.getElementById("lock"+index).textContent="💖";
+
+  petals();
+  balloons();
+
+  if(opened.every(Boolean)) {
+    document.getElementById("voiceSection").style.display="block";
   }
 }
 
-window.addEventListener("load", makeConfetti);
+function closePhoto(event) {
+  if(!event || event.target.id==="photoModal" ||
+     event.target.classList.contains("close-btn")) {
+    document.getElementById("photoModal").style.display="none";
+  }
+}
+
+function balloons() {
+  const area=document.getElementById("effects");
+  const emojis=["🎈","💗","💕","🎈","💖"];
+
+  for(let i=0;i<14;i++) {
+    const item=document.createElement("div");
+    item.className="balloon";
+    item.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+    item.style.left=Math.random()*100+"vw";
+    item.style.animationDuration=(4+Math.random()*4)+"s";
+    area.appendChild(item);
+    setTimeout(()=>item.remove(),8500);
+  }
+}
+
+function petals() {
+  const emojis=["🌸","🌷","💮","💕"];
+  for(let i=0;i<20;i++) {
+    const item=document.createElement("div");
+    item.className="petal";
+    item.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+    item.style.left=Math.random()*100+"vw";
+    item.style.animationDuration=(3+Math.random()*3)+"s";
+    document.body.appendChild(item);
+    setTimeout(()=>item.remove(),6500);
+  }
+}
+
+document.addEventListener("click",function(e) {
+  const s=document.createElement("div");
+  s.className="sparkle";
+  s.textContent="✨";
+  s.style.left=e.clientX+"px";
+  s.style.top=e.clientY+"px";
+  document.body.appendChild(s);
+  setTimeout(()=>s.remove(),900);
+});
+
 </script>
 
 </body>
