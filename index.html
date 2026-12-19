@@ -11,7 +11,7 @@
 
 body {
   min-height:100vh;
-  font-family: 'Trebuchet MS', sans-serif;
+  font-family:'Trebuchet MS',sans-serif;
   color:#8c3158;
   background:linear-gradient(135deg,#ffe0ec,#fff7fa,#f8c5d9);
   overflow-x:hidden;
@@ -25,34 +25,24 @@ body {
   justify-content:center;
   align-items:center;
   padding:25px;
-  position:relative;
-  overflow:hidden;
 }
 
 h1 {
   font-family:Georgia,serif;
-  font-size:clamp(34px,8vw,58px);
+  font-size:clamp(34px,8vw,55px);
   color:#bd4778;
   margin-bottom:18px;
-  text-shadow:0 3px 12px #ffffff;
-}
-
-.intro {
-  font-size:17px;
-  margin-bottom:30px;
-  color:#a34b70;
 }
 
 .main-heart {
-  font-size:95px;
+  font-size:100px;
   cursor:pointer;
   animation:heartbeat 1.3s infinite;
-  filter:drop-shadow(0 8px 12px #df7da6);
 }
 
 @keyframes heartbeat {
-  0%,100% { transform:scale(1); }
-  50% { transform:scale(1.16); }
+  0%,100% {transform:scale(1)}
+  50% {transform:scale(1.15)}
 }
 
 .start-btn {
@@ -70,8 +60,7 @@ h1 {
 #surprises {
   display:none;
   min-height:100vh;
-  padding:55px 16px;
-  position:relative;
+  padding:45px 16px;
 }
 
 .subtitle {
@@ -83,35 +72,35 @@ h1 {
 .flowers {
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:22px;
-  max-width:600px;
+  gap:18px;
+  max-width:650px;
   margin:auto;
 }
 
 .flower-card {
-  background:rgba(255,255,255,.75);
-  padding:18px 10px;
+  background:rgba(255,255,255,.8);
+  padding:17px 10px;
   border-radius:24px;
   box-shadow:0 8px 22px #d58ba9;
   border:1px solid white;
   cursor:pointer;
   transition:.3s;
+  min-width:0;
 }
 
 .flower-card:hover {
-  transform:translateY(-7px);
+  transform:translateY(-5px);
 }
 
 .flower {
-  font-size:76px;
+  font-size:72px;
   display:block;
   animation:sway 3s ease-in-out infinite;
-  filter:drop-shadow(0 5px 5px #e6a2bd);
 }
 
 @keyframes sway {
-  0%,100% { transform:rotate(-7deg); }
-  50% { transform:rotate(7deg); }
+  0%,100% {transform:rotate(-7deg)}
+  50% {transform:rotate(7deg)}
 }
 
 .lock {
@@ -125,72 +114,95 @@ h1 {
   color:#a34b70;
 }
 
+.revealed-photo {
+  display:none;
+  width:100%;
+  border-radius:16px;
+  border:4px solid white;
+  box-shadow:0 5px 15px #e4a3bf;
+  object-fit:cover;
+  aspect-ratio:1/1;
+}
+
+.flower-card.opened .flower,
+.flower-card.opened .lock,
+.flower-card.opened p {
+  display:none;
+}
+
+.flower-card.opened .revealed-photo {
+  display:block;
+  animation:photoReveal .7s ease;
+}
+
+@keyframes photoReveal {
+  from {transform:scale(.65);opacity:0}
+  to {transform:scale(1);opacity:1}
+}
+
+/* Voice surprise */
 #voiceSection {
   display:none;
   max-width:470px;
-  margin:45px auto 20px;
-  padding:25px 18px;
-  background:#fff;
-  border-radius:28px;
-  box-shadow:0 8px 25px #d58ba9;
+  margin:45px auto 25px;
+  padding:27px 20px;
+  background:linear-gradient(145deg,#fff,#ffe8f1);
+  border:2px solid white;
+  border-radius:30px;
+  box-shadow:0 12px 30px rgba(190,70,120,.2);
+  animation:photoReveal .8s ease;
 }
 
 .voice-heart {
-  font-size:65px;
+  font-size:66px;
+  display:inline-block;
   animation:heartbeat 1.3s infinite;
 }
 
 #voiceSection h2 {
   font-family:Georgia,serif;
+  font-size:27px;
   color:#bd4778;
-  margin:12px 0 18px;
+  margin:12px 0 8px;
 }
 
-audio { width:100%; }
-
-#photoModal {
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:50;
-  background:rgba(76,20,48,.83);
-  justify-content:center;
-  align-items:center;
-  padding:18px;
+.voice-caption {
+  font-size:14px;
+  color:#aa6a85;
+  margin-bottom:20px;
 }
 
-.modal-content {
-  width:100%;
-  max-width:500px;
-  background:#fff0f6;
+.music-note {
+  font-size:25px;
+  display:inline-block;
+  animation:music 1s infinite alternate;
+  margin:0 5px;
+}
+
+@keyframes music {
+  from {transform:translateY(0) rotate(-10deg)}
+  to {transform:translateY(-8px) rotate(10deg)}
+}
+
+.audio-box {
+  background:white;
   padding:15px;
-  border-radius:25px;
-  animation:pop .5s ease;
+  border-radius:20px;
+  box-shadow:0 4px 15px rgba(190,70,120,.13);
 }
 
-@keyframes pop {
-  from { transform:scale(.5); opacity:0; }
-  to { transform:scale(1); opacity:1; }
-}
-
-.modal-content img {
+audio {
   width:100%;
-  max-height:65vh;
-  object-fit:contain;
-  border-radius:17px;
+  display:block;
 }
 
-.close-btn {
-  border:0;
-  background:#c8497c;
-  color:white;
-  padding:11px 25px;
-  border-radius:30px;
+.voice-decoration {
+  font-size:22px;
   margin-top:15px;
-  cursor:pointer;
-  font-size:15px;
+  letter-spacing:8px;
 }
 
+/* Floating animations */
 #effects {
   position:fixed;
   inset:0;
@@ -201,13 +213,13 @@ audio { width:100%; }
 
 .balloon {
   position:absolute;
-  bottom:-130px;
+  bottom:-100px;
   font-size:40px;
   animation:floatUp linear forwards;
 }
 
 @keyframes floatUp {
-  to { transform:translateY(-120vh) rotate(20deg); opacity:0; }
+  to {transform:translateY(-120vh) rotate(20deg);opacity:0}
 }
 
 .petal {
@@ -220,7 +232,7 @@ audio { width:100%; }
 }
 
 @keyframes petalFall {
-  to { transform:translateY(110vh) rotate(600deg); opacity:0; }
+  to {transform:translateY(110vh) rotate(600deg);opacity:0}
 }
 
 .sparkle {
@@ -228,16 +240,17 @@ audio { width:100%; }
   pointer-events:none;
   z-index:40;
   font-size:23px;
-  animation:spark 850ms ease-out forwards;
+  animation:spark .85s ease-out forwards;
 }
 
 @keyframes spark {
-  to { transform:translateY(-45px) scale(1.7); opacity:0; }
+  to {transform:translateY(-45px) scale(1.7);opacity:0}
 }
 
 @media(max-width:380px) {
-  .flower { font-size:62px; }
-  .flowers { gap:12px; }
+  .flower {font-size:60px}
+  .flowers {gap:12px}
+  .flower-card {padding:12px 7px}
 }
 </style>
 </head>
@@ -249,7 +262,7 @@ audio { width:100%; }
 <section id="opening">
   <div class="main-heart" onclick="startSurprise()">💗</div>
   <h1>Surprise for You</h1>
-  <p class="intro">A little world of surprises awaits...</p>
+  <p class="subtitle">A little world of surprises awaits...</p>
   <button class="start-btn" onclick="startSurprise()">
     Open Your Surprise ✨
   </button>
@@ -262,49 +275,56 @@ audio { width:100%; }
 
   <div class="flowers">
 
-    <div class="flower-card" onclick="openPhoto(0)">
+    <div class="flower-card" onclick="openPhoto(0,this)">
       <span class="flower">🌸</span>
-      <div class="lock" id="lock0">🔒</div>
+      <div class="lock">🔒</div>
       <p>Surprise 1</p>
+      <img class="revealed-photo" alt="Photo 1">
     </div>
 
-    <div class="flower-card" onclick="openPhoto(1)">
+    <div class="flower-card" onclick="openPhoto(1,this)">
       <span class="flower">🌷</span>
-      <div class="lock" id="lock1">🔒</div>
+      <div class="lock">🔒</div>
       <p>Surprise 2</p>
+      <img class="revealed-photo" alt="Photo 2">
     </div>
 
-    <div class="flower-card" onclick="openPhoto(2)">
+    <div class="flower-card" onclick="openPhoto(2,this)">
       <span class="flower">🌺</span>
-      <div class="lock" id="lock2">🔒</div>
+      <div class="lock">🔒</div>
       <p>Surprise 3</p>
+      <img class="revealed-photo" alt="Photo 3">
     </div>
 
-    <div class="flower-card" onclick="openPhoto(3)">
+    <div class="flower-card" onclick="openPhoto(3,this)">
       <span class="flower">🌼</span>
-      <div class="lock" id="lock3">🔒</div>
+      <div class="lock">🔒</div>
       <p>Surprise 4</p>
+      <img class="revealed-photo" alt="Photo 4">
     </div>
 
   </div>
 
   <div id="voiceSection">
     <div class="voice-heart">💝</div>
-    <h2>A Little Voice Surprise</h2>
-    <audio controls preload="metadata">
-      <source src="For_Jawahar.mp4" type="audio/mp4">
-      Your browser does not support audio.
-    </audio>
+    <h2>A Voice Surprise</h2>
+    <p class="voice-caption">
+      <span class="music-note">♫</span>
+      A little something to listen to
+      <span class="music-note">♫</span>
+    </p>
+
+    <div class="audio-box">
+      <audio controls preload="metadata">
+        <source src="For_Jawahar.mp4" type="audio/mp4">
+        Your browser does not support audio.
+      </audio>
+    </div>
+
+    <div class="voice-decoration">💗 ✨ 🌸</div>
   </div>
 
 </section>
-
-<div id="photoModal" onclick="closePhoto(event)">
-  <div class="modal-content">
-    <img id="revealedPhoto" src="" alt="Photo surprise">
-    <button class="close-btn" onclick="closePhoto()">Close 💗</button>
-  </div>
-</div>
 
 <script>
 
@@ -324,26 +344,22 @@ function startSurprise() {
   petals();
 }
 
-function openPhoto(index) {
-  const modal=document.getElementById("photoModal");
-  document.getElementById("revealedPhoto").src=photos[index];
-  modal.style.display="flex";
+function openPhoto(index, card) {
+  if(opened[index]) return;
 
   opened[index]=true;
-  document.getElementById("lock"+index).textContent="💖";
+  card.querySelector(".revealed-photo").src=photos[index];
+  card.classList.add("opened");
 
   petals();
   balloons();
 
   if(opened.every(Boolean)) {
-    document.getElementById("voiceSection").style.display="block";
-  }
-}
-
-function closePhoto(event) {
-  if(!event || event.target.id==="photoModal" ||
-     event.target.classList.contains("close-btn")) {
-    document.getElementById("photoModal").style.display="none";
+    const voice=document.getElementById("voiceSection");
+    voice.style.display="block";
+    setTimeout(()=>{
+      voice.scrollIntoView({behavior:"smooth",block:"center"});
+    },400);
   }
 }
 
@@ -364,6 +380,7 @@ function balloons() {
 
 function petals() {
   const emojis=["🌸","🌷","💮","💕"];
+
   for(let i=0;i<20;i++) {
     const item=document.createElement("div");
     item.className="petal";
